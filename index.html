@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoElite — Premium Cars</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="shortcut icon" href="./images/image.png" type="image/x-icon">
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="logo">AutoElite</div>
+      <div class="nav-links">
+        <a href="#">Bosh sahifa</a>
+        <a href="#">Katalog</a>
+        <a href="#">Solishtirish</a>
+        <a href="#">Kredit</a>
+        <a href="#">Aloqa</a>
+      </div>
+      <button class="nav-btn">Test Drive</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-eyebrow">№1 Premium Auto Dealer</div>
+        <h1 class="hero-title">
+          SIZNING<br />ORZU<span>MOBIL</span><br />INGIZ
+        </h1>
+        <p class="hero-sub">
+          O'zbekistondagi eng yaxshi avtomobillar katalogi. Premium sifat, arzon
+          narx va qulay kredit shartlari.
+        </p>
+        <div class="hero-actions">
+          <button
+            class="btn-primary"
+            onclick="
+              document
+                .querySelector('.section')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Katalogni Ko'rish
+          </button>
+          <button class="btn-ghost">Test Drive Buyurtma</button>
+        </div>
+      </div>
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80"
+        alt="hero car"
+      />
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Avtomobil Modeli</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Mamnun Mijozlar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Yil Tajriba</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Qo'llab-quvvatlash</div>
+      </div>
+    </div>
+
+    <!-- CARS SECTION -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">BIZNING <span>KATALOG</span></h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Barchasi</button>
+          <button class="filter-btn" data-filter="sedan">Sedan</button>
+          <button class="filter-btn" data-filter="suv">SUV</button>
+          <button class="filter-btn" data-filter="sport">Sport</button>
+          <button class="filter-btn" data-filter="electric">Elektr</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Model yoki brend qidiring..."
+        />
+      </div>
+
+      <div class="cars-grid" id="carsGrid"></div>
+      <div class="no-results" id="noResults">
+        🚗 Hech qanday natija topilmadi
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+      <div class="modal" id="modal">
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        <img class="modal-img" id="modalImg" src="" alt="" />
+        <div class="modal-body">
+          <div class="modal-brand" id="modalBrand"></div>
+          <div class="modal-name" id="modalName"></div>
+          <div class="modal-specs">
+            <div class="modal-spec">
+              <div class="modal-spec-label">Motor</div>
+              <div class="modal-spec-val" id="modalEngine"></div>
+            </div>
+            <div class="modal-spec">
+              <div class="modal-spec-label">Tezlanish 0-100</div>
+              <div class="modal-spec-val" id="modalAccel"></div>
+            </div>
+            <div class="modal-spec">
+              <div class="modal-spec-label">Yillik</div>
+              <div class="modal-spec-val" id="modalYear"></div>
+            </div>
+            <div class="modal-spec">
+              <div class="modal-spec-label">Yoqilg'i</div>
+              <div class="modal-spec-val" id="modalFuel"></div>
+            </div>
+            <div class="modal-spec">
+              <div class="modal-spec-label">Uzatmalar</div>
+              <div class="modal-spec-val" id="modalTrans"></div>
+            </div>
+            <div class="modal-spec">
+              <div class="modal-spec-label">Rang opsiyalari</div>
+              <div class="modal-spec-val" id="modalColors"></div>
+            </div>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-bottom">
+            <div class="modal-price" id="modalPrice"></div>
+            <div class="modal-actions">
+              <button class="btn-ghost" onclick="closeModalDirect()">
+                Yopish
+              </button>
+              <button class="btn-primary">Buyurtma Berish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">AutoElite</div>
+      <div class="footer-copy">
+        © 2024 AutoElite. Barcha huquqlar himoyalangan.
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
